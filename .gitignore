@@ -1,0 +1,12 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Local AI assistant and editor configuration
+.agents/
+.claude/
+.cursor/
+.opencode/
+
+# Local OpenCode MCP config (contains a machine-specific absolute path)
+/opencode.json
