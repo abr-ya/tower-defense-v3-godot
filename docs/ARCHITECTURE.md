@@ -167,7 +167,8 @@ tower-defense/
 │   └── audio/
 ├── scenes/
 │   ├── game/
-│   ├── arenas/
+│   ├── arena/
+│   ├── test/
 │   ├── enemies/
 │   ├── towers/
 │   ├── projectiles/
@@ -190,7 +191,9 @@ tower-defense/
 │   └── web/
 ├── tests/
 ├── docs/
+├── openspec/
 ├── project.godot
+├── AGENTS.md
 └── README.md
 ```
 
@@ -254,6 +257,10 @@ tower-defense/
 
 -   `ARCHITECTURE.md` --- этот документ, основные технические решения.
 -   `ROADMAP.md` --- этапы и критерии готовности.
+-   `ARENA_V0_1_DESIGN.md` --- дизайн Arena v0.1 и разбивка на
+    `feature-XXX` задачи.
+-   `openspec/backlog.md` --- канонический OpenSpec backlog.
+-   `AGENTS.md` --- правила работы агента, OpenSpec, Git и MCP.
 -   `README.md` --- запуск проекта, требования и быстрые команды.
 -   Для заметных архитектурных изменений фиксировать решение и причину в
     документации.

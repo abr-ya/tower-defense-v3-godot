@@ -44,9 +44,12 @@ Godot executable:
 Read these files before planning substantial work:
 
 - `project.godot` — engine settings, autoloads, input map, renderer.
+- `README.md` — setup, quick start and validation commands.
 - `docs/ARCHITECTURE.md` — current architecture and scene/resource layout.
 - `docs/ROADMAP.md` — planned increments and feature direction.
+- `docs/ARENA_V0_1_DESIGN.md` — Arena v0.1 design and OpenSpec breakdown.
 - `openspec/config.yaml` — durable OpenSpec context, when OpenSpec is initialized.
+- `openspec/backlog.md` — canonical numbered backlog.
 - the relevant `openspec/` change and spec files, when a change is active.
 
 These files are the source of truth for reference material. Do not copy their
@@ -604,7 +607,12 @@ Current state:
 - MCP server installed through uv.
 - OpenCode configured.
 - WebSocket bridge configured on port 9080.
-- OpenSpec is not initialized yet: there is no `openspec/` directory.
+- OpenSpec is initialized with `openspec/config.yaml`, `openspec/specs/` and
+  `openspec/changes/archive/`; there are no active changes yet.
+- The OpenSpec backlog is `openspec/backlog.md`.
+- Arena v0.1 design and task breakdown:
+  `docs/ARENA_V0_1_DESIGN.md`.
+- Root `README.md` documents setup, quick start and validation.
 - Test scene exists at `res://scenes/test/TestScene.tscn`:
   - root `TestScene` (`Node3D`)
   - `TestCube` (`MeshInstance3D`, `BoxMesh` 2×2×2)
@@ -613,9 +621,11 @@ Current state:
 - No main scene is assigned in `project.godot`.
 - No gameplay systems have been implemented.
 
-The immediate next task is to verify the test scene visually and continue with
-Arena v0.1 incrementally. Do not skip ahead to towers, waves, economy or complex
-combat unless the user explicitly asks.
+The immediate next implementation task is
+`feature-001-arena-scene-blockout` from `openspec/backlog.md`. Verify the test
+scene visually first, then continue with Arena v0.1 incrementally. Do not skip
+ahead to towers, waves, economy or complex combat unless the user explicitly
+asks.
 
 ---
 
@@ -705,7 +715,7 @@ Format:
 
 Examples:
 
-- `feature-001-arena-camera-lighting`
+- `feature-099-arena-camera-lighting`
 - `fix-001-camera-clipping`
 - `verify-001-test-scene-smoke`
 - `refactor-001-scene-bootstrap`
@@ -713,8 +723,10 @@ Examples:
 
 Rules:
 
-- Backlog candidates stay unnumbered until they are promoted; promotion assigns
-  the lowest unused number in that pool.
+- New backlog candidates start unnumbered. A milestone design document may
+  reserve a planned ID for sequencing; the reservation is provisional until the
+  change is promoted. If no ID is reserved, promotion assigns the lowest unused
+  number in that pool.
 - Use the same numbered name for the OpenSpec change directory and the git
   branch when possible.
 - Mark the promoted row as `In Progress` in the pool's backlog file.
@@ -777,7 +789,7 @@ Examples:
 
 - `feat(arena): Add camera and directional light to test scene`
 - `fix(camera): Correct clipping on test cube`
-- `docs(arena): Propose feature-001 arena camera lighting`
+- `docs(arena): Propose feature-099 arena camera lighting`
 
 ### Repository Reports
 

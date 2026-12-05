@@ -1,5 +1,20 @@
 schema: spec-driven
 
+context: |
+  TowerDefense-v3 is a stylized 3D fantasy tower defence built with Godot 4.7.2
+  and GDScript. Blender and glTF 2.0 / GLB are used for reusable 3D assets.
+  Desktop uses Forward+; Web uses Compatibility.
+
+  Architecture: docs/ARCHITECTURE.md
+  Roadmap: docs/ROADMAP.md
+  Arena v0.1 design and OpenSpec breakdown: docs/ARENA_V0_1_DESIGN.md
+  Canonical backlog: openspec/backlog.md
+  Agent and Git workflow: AGENTS.md
+
+  Number changes as <pool>-<3 digits>-<area>-<short-action> in the pools
+  feature, fix, verify, refactor and research. Do not expand Arena v0.1 into
+  enemy movement, towers, combat, waves, economy, UI or audio.
+
 # Project context (optional)
 # This is shown to AI when creating artifacts.
 # Add your tech stack, conventions, style guides, domain knowledge, etc.
