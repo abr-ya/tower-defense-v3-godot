@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cj7i1qkmk7f65"]
+
+[ext_resource type="BoxMesh" uid="uid://cep4lyhb1shar" path="res://scenes/test/TestCubeBoxMesh.tres" id="1_kn7q3"]
+
+[node name="TestScene" type="Node3D" unique_id=913472087]
+
+[node name="TestCube" type="MeshInstance3D" parent="." unique_id=31416085]
+mesh = ExtResource("1_kn7q3")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=64995034]
+transform = Transform3D(0.8660254, 0.35355338, -0.35355338, 0, 0.70710677, 0.70710677, 0.5, -0.6123724, 0.6123724, 0, 0, 0)
+
+[node name="Camera" type="Camera3D" parent="." unique_id=758054180]
+transform = Transform3D(1, 0, 0, 0, 0.9487106, 0.31614584, 0, -0.31614584, 0.9487106, 0, 2, 6)
+current = true
