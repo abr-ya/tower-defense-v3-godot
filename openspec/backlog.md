@@ -13,7 +13,7 @@ the row marked `In Progress`.
 
 | ID | Status | Scope | Design reference |
 |---|---|---|---|
-| `feature-001-arena-scene-blockout` | Proposed | `Arena.tscn`, coordinates/dimensions, blockout, camera, basic lighting | Arena v0.1, sections 3–5, 7–8 |
+| `feature-001-arena-scene-blockout` | In Progress | `Arena.tscn`, coordinates/dimensions, blockout, camera, basic lighting | Arena v0.1, sections 3–5, 7–8 |
 | `feature-002-arena-terrain-water` | Proposed | Terrain, cliffs, river banks, river surface, bridge geometry, basic water material | Arena v0.1, sections 6.1, 6.3, 6.4 |
 | `feature-003-arena-road-castle-platforms` | Proposed | Winding visual road, castle, four tower platforms | Arena v0.1, sections 6.2, 6.5, 6.6 |
 | `feature-004-arena-vegetation-props` | Proposed | Trees, bushes, rocks, fences, instancing and variation | Arena v0.1, section 6.7 |

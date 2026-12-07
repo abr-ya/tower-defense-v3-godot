@@ -11,9 +11,11 @@ Stylized 3D fantasy tower defence built with Godot 4.7.2 and GDScript.
 - No main scene is assigned yet.
 - No gameplay systems (enemies, towers, combat, waves, economy, UI) are
   implemented yet.
-- OpenSpec is initialized (`openspec/config.yaml`); no active changes exist yet.
+- OpenSpec is initialized (`openspec/config.yaml`).
+- Active change: `feature-001-arena-scene-blockout`. Planning artifacts are
+  complete and validated; implementation has not started.
 
-The next implementation step is `feature-001-arena-scene-blockout` from
+The next step is to apply `feature-001-arena-scene-blockout` from
 [`openspec/backlog.md`](openspec/backlog.md).
 
 ## Stack
