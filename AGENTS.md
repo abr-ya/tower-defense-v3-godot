@@ -154,6 +154,12 @@ Follow these rules when working on the project.
 8. Avoid unnecessary dependencies.
 9. Do not create large systems before they are needed.
 10. Explain significant architectural decisions.
+11. Keep the game project cross-platform. Do not add OS-specific absolute paths,
+    drive letters, home-directory paths, or platform-specific filesystem
+    assumptions to scenes, resources, scripts, project settings, or imports.
+    Use `res://`, `user://`, Godot path APIs, and relative project paths.
+    Platform-specific code must be isolated behind a capability check and
+    requires explicit approval when it is genuinely necessary.
 
 Non-trivial feature work, behavior changes, scene/architecture changes, and
 multi-file work follow the OpenSpec workflow in section 14. Small obvious fixes
@@ -608,7 +614,9 @@ Current state:
 - OpenCode configured.
 - WebSocket bridge configured on port 9080.
 - OpenSpec is initialized with `openspec/config.yaml`, `openspec/specs/` and
-  `openspec/changes/archive/`; there are no active changes yet.
+  `openspec/changes/archive/`.
+- Active change: `feature-001-arena-scene-blockout`; all planning artifacts
+  exist and `openspec validate --strict` passes. Implementation has not started.
 - The OpenSpec backlog is `openspec/backlog.md`.
 - Arena v0.1 design and task breakdown:
   `docs/ARENA_V0_1_DESIGN.md`.
@@ -621,11 +629,10 @@ Current state:
 - No main scene is assigned in `project.godot`.
 - No gameplay systems have been implemented.
 
-The immediate next implementation task is
-`feature-001-arena-scene-blockout` from `openspec/backlog.md`. Verify the test
-scene visually first, then continue with Arena v0.1 incrementally. Do not skip
-ahead to towers, waves, economy or complex combat unless the user explicitly
-asks.
+The immediate next step is to apply
+`feature-001-arena-scene-blockout` after the user reviews the planning
+artifacts. Do not skip ahead to towers, waves, economy or complex combat unless
+the user explicitly asks.
 
 ---
 
@@ -647,6 +654,9 @@ gameplay/data changes, or multi-file work:
   go-ahead before implementing.
 - Create or update OpenSpec proposal/design/tasks/spec artifacts before
   implementation when the scope is not already explicitly approved.
+- When a feature is promoted into an active change, immediately create or
+  switch to its branch before any implementation. Do not implement an active
+  feature on `master`.
 - After preparing OpenSpec artifacts, explicitly tell the user that the spec is
   ready before starting implementation.
 - Keep code and scene changes aligned with the accepted OpenSpec tasks.
@@ -690,9 +700,13 @@ A `research-XXX` change runs on its own loop:
 
 ### Final Feature Summary
 
-After a feature's spec is synced and the change is archived, finish the final
-summary with 4–5 sentences in English describing what the feature does for the
-user. Keep this English recap in the chat reply, not in a repository file.
+After the final commit that contains the synced and archived spec, report:
+
+- the current branch name;
+- a 4–5 sentence summary in English describing what the feature does for the
+  user.
+
+Keep this English recap in the chat reply, not in a repository file.
 
 ---
 
@@ -772,6 +786,30 @@ diff summary and the proposed message, and ask a question that can be answered
 with a yes or a correction. Do not stage and commit silently, even when the
 change is small or was already discussed.
 
+### Commit Checkpoints
+
+Stop and use the same approval flow at these checkpoints:
+
+1. After the feature planning documentation is created
+   (`proposal.md`, delta specs, `design.md`, `tasks.md`, and backlog status).
+2. After implementation or a meaningful implementation stage is complete and
+   verified.
+3. After spec synchronization and archive bookkeeping are complete.
+
+At each checkpoint:
+
+- report a brief result and the verification evidence;
+- propose one commit message;
+- wait for the user's explicit approval;
+- only after approval, stage the files belonging to that checkpoint and commit
+  them.
+
+Do not bundle multiple checkpoints into one commit unless the user explicitly
+asks. The final commit MUST contain the synchronized spec, archived change, and
+the related backlog/history bookkeeping. After that final commit, report the
+branch name and the 4–5 sentence English feature summary described in section
+14.
+
 Use product or code-area scopes in commit messages, not workflow/tooling scopes
 that apply to the whole project.
 
@@ -784,6 +822,9 @@ that apply to the whole project.
 - Write commit messages in English.
 - Use the same numbered name for the branch and the OpenSpec change when
   possible.
+- When starting a new feature, switch branches immediately: create the branch
+  with `git switch -c <change-name>` if it does not exist, otherwise
+  `git switch <change-name>`. Do not implement an active feature on `master`.
 
 Examples:
 
@@ -891,6 +932,9 @@ Notes:
   by hand.
 - Do not modify `project.godot`, the MCP config, autoloads, input map, or export
   presets without explicit approval. Explain the consequence first.
+- Do not put machine-specific paths in game scenes, resources, scripts or
+  project settings. The project must remain portable between Linux and Windows;
+  local tooling config such as the git-ignored `opencode.json` is exempt.
 - Do not terminate OpenCode, Godot, or MCP processes unless the user explicitly
   approves the specific process.
 
